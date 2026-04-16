@@ -6,8 +6,6 @@ from collections import Counter
 
 GRID_SIZE = 25
 
-
-# Position
 def random_position():
     return (random.randint(0, GRID_SIZE - 1), random.randint(0, GRID_SIZE - 1))
 
@@ -20,7 +18,6 @@ def get_unique_position(occupied):
             return pos
 
 
-# Simulate one day
 def generate_day():
     occupied = set()
 
@@ -56,14 +53,12 @@ def generate_day():
     return police_units, crimes
 
 
-# Distance
 def manhattan_distance(pos1, pos2):
     x1, y1 = pos1
     x2, y2 = pos2
     return abs(x1 - x2) + abs(y1 - y2)
 
 
-# Optimisation
 def optimise_assignments(police_units, crimes):
     if not police_units or not crimes:
         return []
@@ -95,7 +90,6 @@ def optimise_assignments(police_units, crimes):
     return assignments
 
 
-# Strategy
 def strategy_optimised(police_units, crimes):
     all_assignments = []
     remaining_police = police_units.copy()
@@ -115,7 +109,6 @@ def strategy_optimised(police_units, crimes):
     return all_assignments
 
 
-# Daily statistics
 def calculate_day_stats(police_units, crimes, assignments):
     assigned_crime_ids = {a["crime_id"] for a in assignments}
     missed_crimes = [c for c in crimes if c["id"] not in assigned_crime_ids]
@@ -136,7 +129,6 @@ def calculate_day_stats(police_units, crimes, assignments):
     return stats
 
 
-# Grid plots for visualisation
 def plot_grid(police_units, crimes, assignments, day_number=None):
     plt.figure(figsize=(9, 9))
 
@@ -189,7 +181,6 @@ def plot_grid(police_units, crimes, assignments, day_number=None):
     plt.tight_layout()
     plt.show()
 
-# 30 day simulation
 def run_simulation(days=30, show_each_day=False):
     all_daily_stats = []
     daily_records = []
@@ -269,7 +260,6 @@ def run_simulation(days=30, show_each_day=False):
     return all_daily_stats, daily_records
 
 
-# Visualise each day individually
 def view_days_loop(daily_records):
     total_days = len(daily_records)
 
@@ -307,7 +297,6 @@ def view_days_loop(daily_records):
             day_number=day_number
         )
 
-# Run block
 if __name__ == "__main__":
     all_stats, daily_records = run_simulation(days=30, show_each_day=False)
     view_days_loop(daily_records)
